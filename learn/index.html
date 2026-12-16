@@ -54,7 +54,7 @@ footer{padding:30px 0;color:var(--muted);font-size:14px}footer a{margin-right:14
 <main>
   <h1>Learn EZ</h1>
   <p class="lede">Start with the docs, follow a tutorial, copy an example and ship a single executable. Browse the language, compare it with familiar tools and find packages for your project.</p>
-  <div class="toc"><a href="#tutorials">Tutorials</a><a href="#examples">Examples</a><a href="#showcase">Showcase</a><a href="#compare">Comparison</a><a href="#guides">Guides</a></div>
+  <div class="toc"><a href="#tutorials">Tutorials</a><a href="#examples">Examples</a><a href="#packages">Packages</a><a href="#showcase">Showcase</a><a href="#compare">Comparison</a><a href="#guides">Guides</a></div>
 
   <h2 id="tutorials">Tutorials</h2>
   <div class="grid">
@@ -71,9 +71,26 @@ footer{padding:30px 0;color:var(--muted);font-size:14px}footer a{margin-right:14
 out greet("EZ")</pre>
   <div class="grid">
     <div class="card"><h3>File tools</h3><p>Read, transform and write data using <code>readFile</code>/<code>writeFile</code> and built-in JSON.</p><p style="margin-top:10px;"><a href="https://github.com/imabd645/EZ-language/tree/main/examples">Browse examples →</a></p></div>
-    <div class="card"><h3>Packages</h3><p>Install packages with <code>ez install</code> and use the registry at packages.ez-lang.site.</p><p style="margin-top:10px;"><a href="https://packages.ez-lang.site/packages">Explore packages →</a></p></div>
+    <div class="card"><h3>Packages &amp; local libs</h3><p>Install globally with <code>ez install</code>, or pin a version per app with <code>ez install --local</code> into <code>./lib</code>.</p><p style="margin-top:10px;"><a href="https://packages.ez-lang.site/packages">Explore packages →</a></p></div>
     <div class="card"><h3>Desktop apps</h3><p>See a complete route-finding desktop app built in pure EZ with the <code>gui</code> package.</p><p style="margin-top:10px;"><a href="https://github.com/imabd645/EZ-language">See repository →</a></p></div>
   </div>
+
+
+  <h2 id="packages">Package libraries: global vs local</h2>
+  <p style="color:var(--muted);max-width:46em;">EZ installs packages either globally beside the interpreter or locally inside an app's <code>lib/</code> folder. Local packages are resolved first, so two apps can safely use different versions of the same package.</p>
+  <pre># Install globally into &lt;ez&gt;/lib
+ez install crypto
+
+# Install only for this app into ./lib (overrides the global version)
+ez install crypto --local
+
+# Install all package.ez dependencies locally
+ez install --local
+
+# Manage the project-local library
+ez list --local
+ez uninstall --local crypto</pre>
+  <p style="color:var(--muted);max-width:48em;">Resolution order for <code>use "name"</code>: importing file directory → project <code>./lib/</code> → app directory <code>lib/</code> → global interpreter <code>&lt;ez&gt;/lib/</code>. <a href="https://docs.ez-lang.site/#cli-packages-security">Read the package manager docs →</a></p>
 
   <h2 id="showcase">Showcase</h2>
   <div class="grid">
