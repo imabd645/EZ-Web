@@ -550,16 +550,21 @@
       color: var(--accent-2);
     }
   </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 
 <body>
 
   <header>
     <div class="header-inner">
-      <a href="index.html" class="logo"><span class="mark">ez</span>Language<span>/ Creator</span></a>
+      <a href="/" class="logo"><span class="mark">ez</span>Language<span>/ Creator</span></a>
       <div class="header-nav">
-        <a class="header-btn" href="index.html">← Back to EZ Home</a>
-        <a class="header-btn" href="index.html#docsView" onclick="localStorage.setItem('openDocs', 'true')">📖 Documentation</a>
+        <a class="header-btn" href="/">← Back to EZ Home</a>
+        <a class="header-btn" href="/#docsView" onclick="localStorage.setItem('openDocs', 'true')">📖 Documentation</a>
         <a class="header-btn primary" href="https://iamabd.site" target="_blank" rel="noopener">iamabd.site ↗</a>
       </div>
     </div>
@@ -576,16 +581,16 @@
     <!-- Profile Hero -->
     <div class="profile-hero">
       <div class="profile-badge">🎓 Computer Science · UET Lahore</div>
-      <h1 class="profile-name">Abdullah Masood</h1>
+      <h1 class="profile-name" id="creator-name">Abdullah Masood</h1>
       <div class="profile-handle">@imabd645 · Software Engineer &amp; Systems Builder</div>
-      <p class="profile-bio">
+      <p class="profile-bio" id="creator-bio">
         I am a Computer Science student at <strong>UET Lahore</strong> who builds <strong>compilers, database engines, and full-stack systems from first principles</strong>.
         Rather than relying on high-level scaffolding, I specialize in architecting systems from the ground up — designing custom lexers, bytecode interpreters, native Win32 desktop applications, and SQL query engines.
       </p>
       <div class="profile-actions">
-        <a class="btn primary" href="https://iamabd.site" target="_blank" rel="noopener">🌐 Visit Portfolio (iamabd.site)</a>
-        <a class="btn secondary" href="https://github.com/imabd645" target="_blank" rel="noopener">★ GitHub (@imabd645)</a>
-        <a class="btn secondary" href="https://www.linkedin.com/in/abdullah-masood-3056a5379/" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a class="btn primary" id="creator-website" href="https://iamabd.site" target="_blank" rel="noopener">🌐 Visit Portfolio (iamabd.site)</a>
+        <a class="btn secondary" id="creator-github" href="https://github.com/imabd645" target="_blank" rel="noopener">★ GitHub (@imabd645)</a>
+        <a class="btn secondary" id="creator-linkedin" href="https://www.linkedin.com/in/abdullah-masood-3056a5379/" target="_blank" rel="noopener">💼 LinkedIn</a>
         <a class="btn secondary" href="mailto:imabd645@gmail.com">✉️ Contact Email</a>
       </div>
     </div>
@@ -766,13 +771,28 @@
     <div class="footer-inner">
       <span>Abdullah Masood · imabd645 · Creator of EZ Language</span>
       <div>
-        <a href="index.html">EZ Home</a> ·
+        <a href="/">EZ Home</a> ·
         <a href="https://iamabd.site" target="_blank" rel="noopener">Portfolio</a> ·
         <a href="https://github.com/imabd645" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
+<script>
+(function(){
+  fetch("https://packages.ez-lang.site/api/v1/site",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    function txt(id,v){var e=document.getElementById(id);if(e&&v&&String(v).trim())e.textContent=String(v)}
+    function href(id,v){var e=document.getElementById(id);if(e&&v&&String(v).trim())e.href=String(v)}
+    txt("creator-name",d.creator_name);
+    txt("creator-bio",d.creator_bio);
+    href("creator-github",d.creator_github);
+    href("creator-linkedin",d.creator_linkedin);
+    href("creator-website",d.creator_website);
+    if(d.creator_name)document.title="Creator — "+d.creator_name+" ("+(d.creator_github||"").split("/").pop()+") · EZ Language";
+  }).catch(function(){});
+})();
+</script>
 </body>
 
 </html>

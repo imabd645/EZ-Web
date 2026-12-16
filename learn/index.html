@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn EZ — Tutorials, Examples &amp; Comparisons</title>
+<meta name="description" content="Learn the EZ programming language with tutorials, examples, a showcase of apps and comparisons with Python, Node.js and single-executable scripting.">
+<meta name="robots" content="index, follow,max-image-preview:large">
+<link rel="canonical" href="https://ez-lang.site/learn/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EZ Programming Language">
+<meta property="og:title" content="Learn EZ — Tutorials, Examples &amp; Comparisons">
+<meta property="og:description" content="Tutorials, examples, app showcase and language comparisons for the EZ programming language.">
+<meta property="og:image" content="https://ez-lang.site/og-image.png"><meta property="og:url" content="https://ez-lang.site/learn/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Learn EZ">
+<meta name="twitter:image" content="https://ez-lang.site/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Learn EZ","description":"Tutorials, examples, showcase and comparisons for the EZ programming language.","url":"https://ez-lang.site/learn/"}</script>
+<style>
+:root{--bg:#EDF1F6;--surface:#fff;--ink:#13203A;--muted:#51607A;--line:#C9D3E2;--accent:#0B5FFF;--code-bg:#13203A;--code-ink:#E6ECF8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1626;--surface:#16213A;--ink:#E8EEFA;--muted:#9AA8C4;--line:#2A3858;--accent:#5B93FF;--code-bg:#0A101D;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}nav a:hover{color:var(--ink)}nav a.btn-sm{color:#fff;background:var(--accent);padding:7px 14px;border-radius:8px}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;letter-spacing:-.04em;margin:24px 0 12px}
+h2{font-size:30px;letter-spacing:-.03em;margin:44px 0 12px}
+.lede{color:var(--muted);font-size:19px;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:19px;margin:0 0 6px}.card p{color:var(--muted);margin:0;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:top}
+th{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+.toc{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toc a{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}
+footer{padding:30px 0;color:var(--muted);font-size:14px}footer a{margin-right:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="/">E<span>Z</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/learn/">Learn</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/blog/">Blog</a><a class="btn-sm" href="https://docs.ez-lang.site/">Read the docs</a></nav>
+</header>
+<main>
+  <h1>Learn EZ</h1>
+  <p class="lede">Start with the docs, follow a tutorial, copy an example and ship a single executable. Browse the language, compare it with familiar tools and find packages for your project.</p>
+  <div class="toc"><a href="#tutorials">Tutorials</a><a href="#examples">Examples</a><a href="#showcase">Showcase</a><a href="#compare">Comparison</a><a href="#guides">Guides</a></div>
+
+  <h2 id="tutorials">Tutorials</h2>
+  <div class="grid">
+    <div class="card"><h3>Your first script</h3><p>Install EZ, write a hello world, run it and bundle it into one executable.</p><p style="margin-top:10px;"><a href="https://docs.ez-lang.site/tutorial.html">Start tutorial →</a></p></div>
+    <div class="card"><h3>Functions and tasks</h3><p>Learn <code>task</code>, <code>give</code>, async/await and concurrency primitives.</p><p style="margin-top:10px;"><a href="https://docs.ez-lang.site/04_Functions_and_Tasks.html">Read guide →</a></p></div>
+    <div class="card"><h3>Models and GUI</h3><p>Build desktop apps with models, the built-in Windows GUI and package libraries.</p><p style="margin-top:10px;"><a href="https://docs.ez-lang.site/gui_readme.html">GUI guide →</a></p></div>
+  </div>
+
+  <h2 id="examples">Examples</h2>
+  <pre>task greet(name) {
+    give "Hello, " + name + "!"
+}
+
+out greet("EZ")</pre>
+  <div class="grid">
+    <div class="card"><h3>File tools</h3><p>Read, transform and write data using <code>readFile</code>/<code>writeFile</code> and built-in JSON.</p><p style="margin-top:10px;"><a href="https://github.com/imabd645/EZ-language/tree/main/examples">Browse examples →</a></p></div>
+    <div class="card"><h3>Packages</h3><p>Install packages with <code>ez install</code> and use the registry at packages.ez-lang.site.</p><p style="margin-top:10px;"><a href="https://packages.ez-lang.site/packages">Explore packages →</a></p></div>
+    <div class="card"><h3>Desktop apps</h3><p>See a complete route-finding desktop app built in pure EZ with the <code>gui</code> package.</p><p style="margin-top:10px;"><a href="https://github.com/imabd645/EZ-language">See repository →</a></p></div>
+  </div>
+
+  <h2 id="showcase">Showcase</h2>
+  <div class="grid">
+    <div class="card"><h3>Campus route finder</h3><p>Dijkstra graph visualiser with a native GUI, dropdowns and interactive canvas, written in EZ.</p></div>
+    <div class="card"><h3>Snapchat console</h3><p>Browser-automation package and console app for sending snaps from EZ using Chromium CDP.</p></div>
+    <div class="card"><h3>Process manager</h3><p>Run background processes and register startup entries with the pure-EZ <code>process</code> package.</p></div>
+  </div>
+
+  <h2 id="compare">EZ vs Python and Node.js</h2>
+  <table>
+    <tr><th>Topic</th><th>EZ</th><th>Python</th><th>Node.js</th></tr>
+    <tr><td>Distribution</td><td>Single self-contained <code>.exe</code> via <code>ez bundle</code></td><td>Interpreter or PyInstaller bundle</td><td>Runtime + node_modules or bundler</td></tr>
+    <tr><td>Startup &amp; VM</td><td>Fast bytecode VM in C++</td><td>CPython interpreter</td><td>V8 + npm dependency tree</td></tr>
+    <tr><td>GUI</td><td>Native Win32 GUI built in</td><td>Tkinter / third-party packages</td><td>Electron or native bindings</td></tr>
+    <tr><td>Database</td><td>SQLite built in</td><td>sqlite3 stdlib module</td><td>External driver packages</td></tr>
+    <tr><td>Concurrency</td><td><code>async</code>/<code>await</code>, <code>spawn</code>, <code>Mutex</code>, <code>Channel</code></td><td>asyncio / threading</td><td>Event loop / worker threads</td></tr>
+    <tr><td>Ecosystem</td><td>Growing ezlib registry</td><td>Very large PyPI ecosystem</td><td>Very large npm ecosystem</td></tr>
+  </table>
+  <p style="color:var(--muted);margin-top:14px;">Single-exe scripting: EZ is designed for small tools, desktop utilities and programs you want to hand to someone as one file. For large ecosystems or specialised libraries, Python and Node remain stronger choices.</p>
+
+  <h2 id="guides">Guides from the registry</h2>
+  <div id="guides"><p>Loading guides…</p></div>
+</main>
+<footer><div><a href="/">Home</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/blog/">Blog</a><a href="https://docs.ez-lang.site/">Docs</a><a href="https://packages.ez-lang.site/">Packages</a></div></footer>
+</div>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  var API="https://packages.ez-lang.site";
+  fetch(API+"/api/v1/site/pages",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    var guides=(d.pages||[]).filter(function(p){return p.type==="guide"||p.type==="page"});
+    var el=document.getElementById("guides");
+    if(!guides.length){el.innerHTML='<p><a href="'+API+'/docs">Browse registry docs and guides →</a></p>';return}
+    el.innerHTML='<div class="grid">'+guides.map(function(g){return '<a class="card" style="text-decoration:none;" href="'+API+'/'+(g.type==="guide"?"guides":"pages")+'/'+encodeURIComponent(g.slug)+'"><h3>'+esc(g.title)+'</h3><p>'+esc(g.description)+'</p></a>'}).join("")+'</div>';
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

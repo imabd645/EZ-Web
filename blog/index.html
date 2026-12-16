@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EZ Blog — News, Tutorials &amp; Updates</title>
+<meta name="description" content="News, release stories, tutorials and guides from the EZ programming language project.">
+<meta name="robots" content="index, follow,max-image-preview:large">
+<link rel="canonical" href="https://ez-lang.site/blog/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EZ Programming Language">
+<meta property="og:title" content="EZ Blog — News, Tutorials &amp; Updates">
+<meta property="og:description" content="News, release stories, tutorials and guides from the EZ programming language project.">
+<meta property="og:image" content="https://ez-lang.site/og-image.png"><meta property="og:url" content="https://ez-lang.site/blog/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EZ Blog">
+<meta name="twitter:image" content="https://ez-lang.site/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"EZ Blog","url":"https://ez-lang.site/blog/","description":"News, tutorials and updates from the EZ programming language project."}</script>
+<style>
+:root{--bg:#EDF1F6;--surface:#fff;--ink:#13203A;--muted:#51607A;--line:#C9D3E2;--accent:#0B5FFF;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1626;--surface:#16213A;--ink:#E8EEFA;--muted:#9AA8C4;--line:#2A3858;--accent:#5B93FF;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}nav a:hover{color:var(--ink)}nav a.btn-sm{color:#fff;background:var(--accent);padding:7px 14px;border-radius:8px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:24px 0 12px}
+.lede{color:var(--muted);font-size:18px;max-width:44em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:16px 0;text-decoration:none;display:block}
+.card h2{font-size:22px;margin:0 0 6px;color:var(--ink)}.card p{color:var(--muted);margin:0}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+footer{padding:30px 0;color:var(--muted);font-size:14px}footer a{margin-right:14px}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="/">E<span>Z</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/learn/">Learn</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a class="btn-sm" href="https://docs.ez-lang.site/">Read the docs</a></nav>
+</header>
+<main>
+  <h1>EZ Blog</h1>
+  <p class="lede">News, tutorials, guides and release stories from the EZ language project. Managed from the registry admin panel. <a href="https://packages.ez-lang.site/blog">Open the full archive on the registry →</a></p>
+  <div id="posts"><p>Loading posts…</p></div>
+</main>
+<footer><div><a href="/">Home</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/blog/">Blog</a><a href="https://docs.ez-lang.site/">Docs</a><a href="https://packages.ez-lang.site/">Packages</a></div></footer>
+</div>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  var API="https://packages.ez-lang.site";
+  fetch(API+"/api/v1/site/pages",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    var posts=(d.pages||[]).filter(function(p){return p.type==="blog"});
+    var el=document.getElementById("posts");
+    if(!posts.length){el.innerHTML='<div class="card"><p>No blog posts yet. <a href="'+API+'/blog">Visit the registry blog</a> for guides, tutorials and release notes.</p></div>';return}
+    el.innerHTML=posts.map(function(p){return '<a class="card" href="'+API+'/blog/'+encodeURIComponent(p.slug)+'"><div class="meta">'+esc((p.updatedAt||"").slice(0,10))+'</div><h2>'+esc(p.title)+'</h2><p>'+esc(p.description)+'</p></a>'}).join("");
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

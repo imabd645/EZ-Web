@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EZ Language Releases &amp; Changelog</title>
+<meta name="description" content="Release history, release notes, checksums and download links for every version of the EZ programming language.">
+<meta name="robots" content="index, follow,max-image-preview:large">
+<link rel="canonical" href="https://ez-lang.site/releases/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EZ Programming Language">
+<meta property="og:title" content="EZ Language Releases &amp; Changelog">
+<meta property="og:description" content="Release history, release notes, checksums and download links for every version of EZ.">
+<meta property="og:image" content="https://ez-lang.site/og-image.png"><meta property="og:url" content="https://ez-lang.site/releases/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="EZ Language Releases &amp; Changelog">
+<meta name="twitter:image" content="https://ez-lang.site/og-image.png">
+<link rel="alternate" type="application/atom+xml" title="EZ Releases" href="https://packages.ez-lang.site/api/v1/site/releases.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"EZ Language Releases","url":"https://ez-lang.site/releases/","description":"Release history and notes for the EZ programming language."}</script>
+<style>
+:root{--bg:#EDF1F6;--surface:#fff;--ink:#13203A;--muted:#51607A;--line:#C9D3E2;--accent:#0B5FFF;--code-bg:#13203A;--code-ink:#E6ECF8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1626;--surface:#16213A;--ink:#E8EEFA;--muted:#9AA8C4;--line:#2A3858;--accent:#5B93FF;--code-bg:#0A101D;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}nav a:hover{color:var(--ink)}nav a.btn-sm{color:#fff;background:var(--accent);padding:7px 14px;border-radius:8px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:24px 0 12px}
+.lede{color:var(--muted);font-size:18px;max-width:44em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{font-size:24px;margin:0 0 6px}.meta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+.card p,.card li{color:var(--muted)}.hash{font-family:"IBM Plex Mono",monospace;font-size:12px;word-break:break-all;color:var(--muted)}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:9px;background:var(--accent);color:#fff;margin:4px 6px 0 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer{padding:30px 0;color:var(--muted);font-size:14px}footer a{margin-right:14px}
+</style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="/">E<span>Z</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/learn/">Learn</a><a href="/download/">Download</a><a href="/blog/">Blog</a><a href="https://docs.ez-lang.site/">Docs</a><a class="btn-sm" href="/download/">Download</a></nav>
+</header>
+<main>
+  <h1>EZ Releases</h1>
+  <p class="lede">Every EZ language release with notes, checksums and download links. Subscribe with the <a href="https://packages.ez-lang.site/api/v1/site/releases.xml">Atom feed</a>.</p>
+  <div id="releases"><p>Loading releases…</p></div>
+</main>
+<footer><div><a href="/">Home</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/blog/">Blog</a><a href="https://docs.ez-lang.site/">Docs</a><a href="https://packages.ez-lang.site/">Packages</a></div></footer>
+</div>
+<script>
+(function(){
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function md(src){
+    src=String(src||"");var lines=src.split(/\r?\n/),out=[],inList=false,code=false,buf=[];
+    function inline(t){return esc(t).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2">$1</a>')}
+    for(var i=0;i<lines.length;i++){var l=lines[i];
+      if(/^```/.test(l)){if(code){out.push("<pre>"+esc(buf.join("\n"))+"</pre>");buf=[];code=false}else code=true;continue}
+      if(code){buf.push(l);continue}
+      var m=l.match(/^(#{1,3})\s+(.*)$/);
+      if(m){if(inList){out.push("</ul>");inList=false}out.push("<h"+m[1].length+">"+inline(m[2])+"</h"+m[1].length+">");continue}
+      if(/^\s*[-*]\s+/.test(l)){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+inline(l.replace(/^\s*[-*]\s+/,""))+"</li>");continue}
+      if(inList){out.push("</ul>");inList=false}
+      if(!l.trim())continue; out.push("<p>"+inline(l)+"</p>");}
+    if(code)out.push("<pre>"+esc(buf.join("\n"))+"</pre>");if(inList)out.push("</ul>");
+    return out.join("");
+  }
+  function fmtSize(v){if(!v)return "";return /^\d+$/.test(String(v))?(Number(v)/1048576).toFixed(1)+" MB":v}
+  fetch("https://packages.ez-lang.site/api/v1/site",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    var rels=d.releases||[];
+    var el=document.getElementById("releases");
+    if(!rels.length){el.innerHTML='<div class="card"><p>No releases are published yet. <a href="https://github.com/imabd645/EZ-language/releases">See GitHub Releases</a>.</p></div>';return}
+    el.innerHTML=rels.map(function(r){
+      var links=[];
+      if(r.download_windows)links.push('<a class="btn" href="'+esc(r.download_windows)+'">Windows</a>');
+      if(r.download_macos)links.push('<a class="btn" href="'+esc(r.download_macos)+'">macOS</a>');
+      if(r.download_linux)links.push('<a class="btn" href="'+esc(r.download_linux)+'">Linux</a>');
+      if(r.release_url)links.push('<a class="btn ghost" href="'+esc(r.release_url)+'">Release page</a>');
+      return '<article class="card" id="v'+esc(r.version)+'">'+
+        '<div class="meta">'+esc(r.release_date||"")+(r.is_latest?' · latest':'')+'</div>'+
+        '<h2>EZ '+esc(r.version)+(r.title?' — '+esc(r.title):'')+'</h2>'+
+        md(r.notes||"")+
+        (r.sha256?'<p class="hash">SHA-256: '+esc(r.sha256)+'</p>':'')+
+        (r.file_size?'<p class="hash">Size: '+esc(fmtSize(r.file_size))+'</p>':'')+
+        (r.requirements?'<p class="hash">Requirements: '+esc(r.requirements)+'</p>':'')+
+        (r.winget_command?'<pre>'+esc(r.winget_command)+'</pre>':'')+
+        (links.length?'<div style="margin-top:12px;">'+links.join("")+'</div>':'')+
+      '</article>';
+    }).join("");
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

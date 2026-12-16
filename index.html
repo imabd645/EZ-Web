@@ -164,6 +164,11 @@ details p{color:var(--muted);margin:10px 0 0;max-width:44em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
 <div class="wrap">
@@ -179,6 +184,10 @@ details p{color:var(--muted);margin:10px 0 0;max-width:44em}
       <a href="#ship">Ship it</a>
       <a href="#ecosystem">Ecosystem</a>
       <a href="#story">Story</a>
+      <a href="/download/">Download</a>
+      <a href="/releases/">Releases</a>
+      <a href="/learn/">Learn</a>
+      <a href="/blog/">Blog</a>
       <a class="btn-sm" href="https://docs.ez-lang.site/">Read the docs</a>
     </nav>
   </header>
@@ -190,7 +199,7 @@ details p{color:var(--muted);margin:10px 0 0;max-width:44em}
       <h1 id="ez-hero-title">Write a script. Ship an .exe.</h1>
       <p class="lede" id="ez-hero-lede">EZ is a small, fast scripting language for Windows. It reads like plain English, has a native GUI, SQLite and async built in, and bundles into one file you can hand to anyone.</p>
       <div class="cta">
-        <a class="btn primary" id="ez-download-btn" href="https://github.com/imabd645/EZ-language/releases">Download EZ</a>
+        <a class="btn primary" id="ez-download-btn" href="/download/">Download EZ</a>
         <a class="btn ghost" href="https://docs.ez-lang.site/">Read the docs</a>
       </div>
       <div class="install"><code id="ez-winget"><span class="p">&gt;</span> winget install imabd645.EZ</code><button id="copy" type="button">Copy</button></div>
@@ -507,7 +516,7 @@ winget uninstall imabd645.EZ</pre></div>
         <p>I wanted a language that reads like plain English, runs fast enough for real work, and turns into one file you can give to a friend. Since then I have built the rest on my own: a bytecode VM, a garbage collector, a C FFI, Win32 GUI bindings, a bundler, a package manager and a registry with <span data-ez-package-count>94</span> packages.</p>
         <p>EZ is still one person’s project, and it gets a little better with every release. If it helps you, or breaks on you, please tell me on GitHub.</p>
       </div>
-      <p class="by"><a id="ez-creator-link" href="creator.html">Abdullah Masood</a>, creator of EZ</p>
+      <p class="by"><a id="ez-creator-link" href="/creator.html">Abdullah Masood</a>, creator of EZ</p>
     </div>
   </section>
 
@@ -582,7 +591,7 @@ winget uninstall imabd645.EZ</pre></div>
       <a href="https://github.com/imabd645/EZ-language">Source</a>
       <a href="https://github.com/imabd645/EZ-language/issues">Issues</a>
       <a href="https://packages.ez-lang.site/">Packages</a>
-      <a href="creator.html">Creator</a>
+      <a href="/creator.html">Creator</a>
     </div>
     <div id="ez-footer-note">Built by Abdullah Masood · MIT licensed</div>
   </div>
@@ -668,10 +677,10 @@ winget uninstall imabd645.EZ</pre></div>
       if (meta && d.version) {
         meta.textContent = "Version " + d.version + (d.license ? " · " + d.license : "") + (d.platforms ? " · " + d.platforms : "");
       }
-      if (d.release_notes && String(d.release_notes).trim()) {
+      if ((d.latestRelease && d.latestRelease.notes) || (d.release_notes && String(d.release_notes).trim())) {
         var rd=document.getElementById("ez-release-notes");
         var rb=document.getElementById("ez-release-notes-body");
-        if (rd && rb) { rb.textContent=d.release_notes; rd.style.display="block"; }
+        if (rd && rb) { rb.textContent=(d.latestRelease && d.latestRelease.notes) || d.release_notes; rd.style.display="block"; }
       }
       if (d.creator_url) { var cl=document.getElementById("ez-creator-link"); if (cl) cl.href=d.creator_url; }
       if (d.creator_name) { var cl2=document.getElementById("ez-creator-link"); if (cl2) cl2.textContent=d.creator_name; }
