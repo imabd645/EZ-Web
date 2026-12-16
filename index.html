@@ -167,6 +167,7 @@ details p{color:var(--muted);margin:10px 0 0;max-width:44em}
 </head>
 <body>
 <div class="wrap">
+  <div id="ez-announcement" style="display:none; margin-top:12px; padding:10px 14px; border:1px solid var(--accent); border-radius:10px; background:var(--surface); font-size:14px; font-weight:600;"></div>
   <header class="top">
     <a class="logo" href="#top" id="top">E<span>Z</span></a>
     <nav aria-label="Main">
@@ -186,14 +187,19 @@ details p{color:var(--muted);margin:10px 0 0;max-width:44em}
   <div class="hero">
     <div>
       <div class="mark" aria-hidden="true">EZ<small>programming language</small></div>
-      <h1>Write a script. Ship an .exe.</h1>
-      <p class="lede">EZ is a small, fast scripting language for Windows. It reads like plain English, has a native GUI, SQLite and async built in, and bundles into one file you can hand to anyone.</p>
+      <h1 id="ez-hero-title">Write a script. Ship an .exe.</h1>
+      <p class="lede" id="ez-hero-lede">EZ is a small, fast scripting language for Windows. It reads like plain English, has a native GUI, SQLite and async built in, and bundles into one file you can hand to anyone.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/imabd645/EZ-language/releases">Download EZ</a>
+        <a class="btn primary" id="ez-download-btn" href="https://github.com/imabd645/EZ-language/releases">Download EZ</a>
         <a class="btn ghost" href="https://docs.ez-lang.site/">Read the docs</a>
       </div>
-      <div class="install"><code><span class="p">&gt;</span> winget install imabd645.EZ</code><button id="copy" type="button">Copy</button></div>
-      <p class="meta">Version 5.5.1 · MIT licensed · Windows first, with macOS and Linux builds</p>
+      <div class="install"><code id="ez-winget"><span class="p">&gt;</span> winget install imabd645.EZ</code><button id="copy" type="button">Copy</button></div>
+      <p class="meta" id="ez-version-meta">Version 5.5.1 · MIT licensed · Windows first, with macOS and Linux builds</p>
+      <div id="ez-platform-downloads" class="meta" style="display:none"></div>
+      <details id="ez-release-notes" style="display:none; margin-top:12px; max-width:36em;">
+        <summary style="font-size:14px;">Latest release notes</summary>
+        <pre id="ez-release-notes-body" style="white-space:pre-wrap;margin:10px 0 0;font:inherit;color:var(--muted);font-size:14px;"></pre>
+      </details>
     </div>
     <div class="win" role="img" aria-label="Example EZ program and its output">
       <div class="win-bar"><i></i><i></i><i></i><span class="mono">main.ez</span></div>
@@ -217,7 +223,7 @@ Hello, EZ!
     <div><b>60+</b><span>native Windows GUI controls</span></div>
     <div><b>8</b><span>built-in classes</span></div>
     <div><b>21</b><span>native error classes</span></div>
-    <div><b>94</b><span>packages in ezlib</span></div>
+    <div><b data-ez-package-count>94</b><span>packages in ezlib</span></div>
   </div>
 
   <section id="why">
@@ -473,32 +479,35 @@ winget uninstall imabd645.EZ</pre></div>
   </section>
 
   <section id="ecosystem">
-    <h2>A growing ecosystem</h2>
-    <p class="sub">EZ has its own package registry, and the standard library covers most everyday jobs.</p>
+    <h2 id="ez-ecosystem-title">A growing ecosystem</h2>
+    <p class="sub" id="ez-ecosystem-subtitle">EZ has its own package registry, and the standard library covers most everyday jobs.</p>
     <div class="eco">
       <ul class="facts">
-        <li><b>ezlib</b><span>94 packages on the registry</span></li>
+        <li><b>ezlib</b><span><span data-ez-package-count>94</span> packages on the registry</span></li>
         <li><b>Standard library</b><span>SQLite, crypto, file system, JSON, CSV, regex</span></li>
         <li><b>Package manager</b><span>SHA-256 integrity checks</span></li>
         <li><b>Built-in classes</b><span>File, DateTime, Timer, Atomic, Channel, Buffer, Mutex</span></li>
         <li><b>Errors</b><span>21 native exception classes</span></li>
       </ul>
       <div>
-        <p class="sub" style="margin-bottom:20px">Browse packages for web servers, databases, data formats, security and hardware, or publish your own.</p>
+        <p class="sub" id="ez-ecosystem-summary" style="margin-bottom:20px">Browse packages for web servers, databases, data formats, security and hardware, or publish your own.</p>
         <div class="cta">
           <a class="btn primary" href="https://packages.ez-lang.site/">Browse packages</a>
           <a class="btn ghost" href="https://github.com/imabd645/ezlib">ezlib on GitHub</a>
         </div>
+        <div id="ez-featured-packages" style="margin-top:22px;"></div>
       </div>
     </div>
   </section>
   <section id="story">
-    <h2>Why EZ exists</h2>
+    <h2 id="ez-story-title">Why EZ exists</h2>
     <div class="story">
-      <p>I’m Abdullah, a computer science student at UET Lahore. I started EZ in my second semester as a tree-walking interpreter written in C++.</p>
-      <p>I wanted a language that reads like plain English, runs fast enough for real work, and turns into one file you can give to a friend. Since then I have built the rest on my own: a bytecode VM, a garbage collector, a C FFI, Win32 GUI bindings, a bundler, a package manager and a registry with 94 packages.</p>
-      <p>EZ is still one person’s project, and it gets a little better with every release. If it helps you, or breaks on you, please tell me on GitHub.</p>
-      <p class="by"><a href="creator.html">Abdullah Masood</a>, creator of EZ</p>
+      <div id="ez-story-content">
+        <p>I’m Abdullah, a computer science student at UET Lahore. I started EZ in my second semester as a tree-walking interpreter written in C++.</p>
+        <p>I wanted a language that reads like plain English, runs fast enough for real work, and turns into one file you can give to a friend. Since then I have built the rest on my own: a bytecode VM, a garbage collector, a C FFI, Win32 GUI bindings, a bundler, a package manager and a registry with <span data-ez-package-count>94</span> packages.</p>
+        <p>EZ is still one person’s project, and it gets a little better with every release. If it helps you, or breaks on you, please tell me on GitHub.</p>
+      </div>
+      <p class="by"><a id="ez-creator-link" href="creator.html">Abdullah Masood</a>, creator of EZ</p>
     </div>
   </section>
 
@@ -544,6 +553,7 @@ winget uninstall imabd645.EZ</pre></div>
 
   <section id="faq">
     <h2>Questions</h2>
+    <div id="ez-faq-list">
     <details><summary>Do people need to install EZ to run my program?</summary><p>No. <code>ez bundle</code> packs your script, its libraries and the runtime into one executable that runs on its own.</p></details>
     <details><summary>Is EZ typed?</summary><p>Types are optional. You can add type hints and a type checker will use them, but the hints are erased at runtime. Turn the checker off with <code>--no-typecheck</code>.</p></details>
     <details><summary>Can EZ call C libraries?</summary><p>Yes. The FFI loads native libraries and calls them directly. It needs <code>--allow-ffi</code> when you run in the sandbox.</p></details>
@@ -560,6 +570,7 @@ winget uninstall imabd645.EZ</pre></div>
     <details><summary>How do I share a library?</summary><p>Publish it to the ezlib registry at packages.ez-lang.site. The package manager checks SHA-256 hashes when it installs.</p></details>
     <details><summary>Should I use EZ instead of Python?</summary><p>It depends on the job. EZ suits small tools, desktop apps and programs you want to hand over as one .exe. Python has a far larger ecosystem, so pick it when you need those libraries.</p></details>
     <details><summary>How can I help?</summary><p>Open an issue or a pull request on GitHub, publish a package, or share an example program.</p></details>
+    </div>
   </section>
   </main>
 </div>
@@ -573,7 +584,7 @@ winget uninstall imabd645.EZ</pre></div>
       <a href="https://packages.ez-lang.site/">Packages</a>
       <a href="creator.html">Creator</a>
     </div>
-    <div>Built by Abdullah Masood · MIT licensed</div>
+    <div id="ez-footer-note">Built by Abdullah Masood · MIT licensed</div>
   </div>
 </footer>
 
@@ -619,8 +630,71 @@ winget uninstall imabd645.EZ</pre></div>
   var cb=document.getElementById("copy");
   if(cb)cb.addEventListener("click",function(){
     function done(){cb.textContent="Copied";setTimeout(function(){cb.textContent="Copy"},1600)}
-    try{navigator.clipboard.writeText("winget install imabd645.EZ").then(done,function(){})}catch(e){}
+    var w=document.getElementById("ez-winget");
+    var txt=(w?w.textContent:"winget install imabd645.EZ").replace(/^\s*>\s*/,"").trim();
+    try{navigator.clipboard.writeText(txt).then(done,function(){})}catch(e){}
   });
+
+  // Hydrate dynamic content from the registry API (backend deployed with ez-registry)
+  fetch("https://packages.ez-lang.site/api/v1/site", { cache: "no-store" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (!d) return;
+      function setText(id, val){ var el=document.getElementById(id); if(el && val!==undefined && val!==null && String(val).trim()!=="") el.textContent=String(val); }
+      var ann=document.getElementById("ez-announcement");
+      if (ann) {
+        if (d.announcement && String(d.announcement).trim()) { ann.textContent=d.announcement; ann.style.display="block"; }
+        else { ann.style.display="none"; }
+      }
+      setText("ez-hero-title", d.hero_title);
+      setText("ez-hero-lede", d.hero_lede);
+      setText("ez-ecosystem-title", d.ecosystem_title);
+      setText("ez-ecosystem-subtitle", d.ecosystem_subtitle);
+      setText("ez-ecosystem-summary", d.ecosystem_summary);
+      setText("ez-story-title", d.story_title);
+      setText("ez-footer-note", d.footer_note);
+      var dl=document.getElementById("ez-download-btn");
+      if (dl && d.download_windows) dl.href = d.download_windows;
+      var plat=document.getElementById("ez-platform-downloads");
+      if (plat) {
+        var links=[];
+        if (d.download_macos) links.push('<a href="'+esc(d.download_macos)+'" style="color:var(--accent);text-decoration:none;">macOS</a>');
+        if (d.download_linux) links.push('<a href="'+esc(d.download_linux)+'" style="color:var(--accent);text-decoration:none;">Linux</a>');
+        if (links.length) { plat.innerHTML = "Also available: " + links.join(" · "); plat.style.display="block"; }
+      }
+      var wg=document.getElementById("ez-winget");
+      if (wg && d.winget_command) wg.innerHTML = '<span class="p">&gt;</span> ' + esc(d.winget_command);
+      var meta=document.getElementById("ez-version-meta");
+      if (meta && d.version) {
+        meta.textContent = "Version " + d.version + (d.license ? " · " + d.license : "") + (d.platforms ? " · " + d.platforms : "");
+      }
+      if (d.release_notes && String(d.release_notes).trim()) {
+        var rd=document.getElementById("ez-release-notes");
+        var rb=document.getElementById("ez-release-notes-body");
+        if (rd && rb) { rb.textContent=d.release_notes; rd.style.display="block"; }
+      }
+      if (d.creator_url) { var cl=document.getElementById("ez-creator-link"); if (cl) cl.href=d.creator_url; }
+      if (d.creator_name) { var cl2=document.getElementById("ez-creator-link"); if (cl2) cl2.textContent=d.creator_name; }
+      if (d.stats && typeof d.stats.packages === "number") {
+        document.querySelectorAll("[data-ez-package-count]").forEach(function(el){ el.textContent=String(d.stats.packages); });
+      }
+      if (Array.isArray(d.story) && d.story.length) {
+        var sc=document.getElementById("ez-story-content");
+        if (sc) sc.innerHTML = d.story.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("");
+      }
+      if (Array.isArray(d.faqs) && d.faqs.length) {
+        var fl=document.getElementById("ez-faq-list");
+        if (fl) fl.innerHTML = d.faqs.map(function(f){ return "<details><summary>"+esc(f.question)+"</summary><p>"+esc(f.answer)+"</p></details>"; }).join("");
+      }
+      if (Array.isArray(d.featuredPackages) && d.featuredPackages.length) {
+        var fp=document.getElementById("ez-featured-packages");
+        if (fp) fp.innerHTML = '<div style="font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Popular packages</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + d.featuredPackages.map(function(p){
+            return '<a href="'+esc(p.url)+'" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:600;font-size:13px;">' + esc(p.name) + (p.version ? '<span style="color:var(--muted);font-family:var(--mono);font-size:11px;">v'+esc(p.version)+'</span>' : '') + '</a>';
+          }).join("") + '</div>';
+      }
+    })
+    .catch(function(){ /* keep static fallback content */ });
 })();
 </script>
 </body>
