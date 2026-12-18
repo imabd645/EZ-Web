@@ -18,6 +18,7 @@ jobs:
       - name: Fetch server-rendered site
         run: |
           curl --fail --silent --show-error --retry 3 https://packages.ez-lang.site/site -o index.html.new
+          python3 .github/scripts/ensure-anniversary-link.py index.html.new
           mv index.html.new index.html
       - name: Commit changes
         run: |

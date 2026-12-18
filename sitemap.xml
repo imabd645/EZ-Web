@@ -12,6 +12,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://ez-lang.site/anniversary/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url><loc>https://ez-lang.site/download/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ez-lang.site/releases/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ez-lang.site/learn/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

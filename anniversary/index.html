@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Year of EZ — From First Interpreter to a Language You Can Ship</title>
+  <meta name="description" content="On December 25, 2025, EZ began as an experiment. One year later, look back at the language, tools and ecosystem built along the way.">
+  <meta name="theme-color" content="#EDF1F6">
+  <link rel="canonical" href="https://ez-lang.site/anniversary/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EZ Programming Language">
+  <meta property="og:title" content="One Year of EZ">
+  <meta property="og:description" content="From a first interpreter to a language you can ship. Celebrate one year of EZ.">
+  <meta property="og:url" content="https://ez-lang.site/anniversary/">
+  <meta property="og:image" content="https://ez-lang.site/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Year of EZ">
+  <meta name="twitter:description" content="From a first interpreter to a language you can ship.">
+  <meta name="twitter:image" content="https://ez-lang.site/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #edf1f6;
+      --surface: #fff;
+      --ink: #13203a;
+      --muted: #51607a;
+      --line: #c9d3e2;
+      --accent: #0b5fff;
+      --code-bg: #13203a;
+      --code-ink: #e6ecf8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1626;
+        --surface: #16213a;
+        --ink: #e8eefa;
+        --muted: #9aa8c4;
+        --line: #2a3858;
+        --accent: #8ab3ff;
+        --code-bg: #0a101d;
+        --code-ink: #e6ecf8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.65 "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
+    .logo { color: var(--ink); font-size: 28px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    .hero { padding: clamp(54px, 9vw, 100px) 0 72px; }
+    .eyebrow { color: var(--accent); font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: 12px 0 18px; font-size: clamp(44px, 9vw, 86px); line-height: .98; letter-spacing: -.055em; }
+    .lede { max-width: 680px; color: var(--muted); font-size: clamp(19px, 3vw, 23px); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-block; padding: 11px 17px; border: 2px solid var(--accent); border-radius: 9px; color: var(--accent); font-weight: 700; text-decoration: none; }
+    .button.primary { background: var(--accent); color: #fff; }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.035em; }
+    .section-lede { max-width: 660px; margin: 0 0 30px; color: var(--muted); }
+    .timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .milestone, .feature { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .milestone .step { color: var(--accent); font: 500 12px "IBM Plex Mono", monospace; text-transform: uppercase; }
+    h3 { margin: 8px 0 6px; font-size: 21px; line-height: 1.2; letter-spacing: -.02em; }
+    .milestone p, .feature p { margin: 0; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature h3 { margin-top: 0; }
+    .next { padding: clamp(25px, 5vw, 42px); border-radius: 16px; background: var(--code-bg); color: var(--code-ink); }
+    .next p { max-width: 700px; color: #b9c6e2; }
+    .next .button { border-color: #8ab3ff; color: #8ab3ff; }
+    .next .button.primary { background: #8ab3ff; color: #0e1626; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 30px 0 42px; color: var(--muted); font-size: 14px; }
+    footer a { margin-right: 14px; }
+    @media (max-width: 700px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .timeline, .features { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "One Year of EZ",
+      "description": "A look back at the first year of the EZ programming language.",
+      "url": "https://ez-lang.site/anniversary/"
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/" aria-label="EZ home">E<span>Z</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/learn/">Learn</a>
+        <a href="/releases/">Releases</a>
+        <a href="https://docs.ez-lang.site/">Documentation</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" style="border-top:0;">
+        <div class="eyebrow">December 25, 2025 — December 25, 2026</div>
+        <h1>One year of EZ.</h1>
+        <p class="lede">EZ started as a small experiment: could one person build a language that reads clearly, runs real programs, and lets you ship a tool as one file? A year later, that experiment has grown into a language, a runtime, and an ecosystem. This is a moment to celebrate the work—and everyone who tried it, tested it, or helped it along.</p>
+        <div class="actions">
+          <a class="button primary" href="/download/">Try EZ</a>
+          <a class="button" href="https://github.com/imabd645/EZ-language">Explore the source</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>How the first year unfolded</h2>
+        <p class="section-lede">The project changed shape as new needs showed up. Here are a few chapters in that journey.</p>
+        <div class="timeline">
+          <article class="milestone">
+            <div class="step">Chapter 01 · The beginning</div>
+            <h3>A first interpreter</h3>
+            <p>EZ began as a C++ tree-walking interpreter and a test of a simple idea: programming syntax could feel more approachable without giving up on building useful things.</p>
+          </article>
+          <article class="milestone">
+            <div class="step">Chapter 02 · A faster core</div>
+            <h3>From walking trees to bytecode</h3>
+            <p>The implementation grew into a compiler and bytecode virtual machine, with closures, a cycle collector, and language features shaped by real programs.</p>
+          </article>
+          <article class="milestone">
+            <div class="step">Chapter 03 · More in the box</div>
+            <h3>Tools for complete programs</h3>
+            <p>SQLite, async tasks, concurrency primitives, native Windows GUI support, a C FFI, and a bundler brought more of the development workflow into EZ.</p>
+          </article>
+          <article class="milestone">
+            <div class="step">Chapter 04 · Sharing</div>
+            <h3>Packages and releases</h3>
+            <p>A package manager, registry, documentation, editor support, and regular releases made it easier to learn EZ and share work built with it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Small language. Useful tools.</h2>
+        <p class="section-lede">The goal was never to build everything. It was to make a focused set of capabilities work together.</p>
+        <div class="features">
+          <article class="feature"><h3>Readable programs</h3><p>Keywords like <code>task</code>, <code>give</code>, and <code>when</code> keep the language approachable.</p></article>
+          <article class="feature"><h3>Built-in capabilities</h3><p>Use SQLite, async/await, JSON, networking, and more without assembling a large runtime stack.</p></article>
+          <article class="feature"><h3>One-file sharing</h3><p>Bundle a program and its runtime into an executable you can hand to someone else.</p></article>
+        </div>
+      </section>
+
+      <section>
+        <div class="next">
+          <div class="eyebrow">The next chapter</div>
+          <h2>Help shape year two.</h2>
+          <p>There is more to improve: make the language and tools easier to learn, keep strengthening reliability, and grow the collection of useful examples and packages. If you have an idea, found a bug, or built something with EZ, share it with the project.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/imabd645/EZ-language/issues">Share feedback</a>
+            <a class="button" href="https://packages.ez-lang.site/">Browse packages</a>
+            <a class="button" href="/learn/">Start learning</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Thank you for being part of it.</h2>
+        <p class="section-lede">Whether you read the docs, opened an issue, installed a release, published a package, or simply stopped by: thank you. EZ is still growing, and this first year is just the start.</p>
+        <p><strong>— Abdullah, creator of EZ</strong></p>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <a href="/">Home</a><a href="/download/">Download</a><a href="/learn/">Learn</a>
+        <a href="/blog/">Blog</a><a href="https://docs.ez-lang.site/">Docs</a>
+      </div>
+      <span>EZ · MIT licensed</span>
+    </footer>
+  </div>
+  <script src="/anniversary-popup.js" defer></script>
+</body>
+</html>
